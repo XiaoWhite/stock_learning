@@ -8,7 +8,7 @@
 
 - **技术栈**：Vue 3（Composition API，`<script setup>`）+ JavaScript + Vite + Vue Router + Pinia + Vitest
 - **内容**：7 大模块、32 节课、47 个术语词条，全部为静态数据，无后端、无实时行情
-- **文档**：`README.md`（快速开始）、`PROJECT.md`（完整项目说明）、`DESIGN.md`（产品设计方案）
+- **文档**：`README.md`（快速开始）、`docs/PROJECT.md`（完整项目说明）、`docs/DESIGN.md`（产品设计方案）
 
 ## 常用命令
 
@@ -58,5 +58,5 @@ npm test           # 运行全部测试（内容完整性 + 进度存储 + 页�
 
 ## 其他
 
-- 产品决策历史见 `DESIGN.md`（已确认：A股、纯学习+测验、静态图、本地进度、图文+测验、Vue3+JS）；
+- 产品决策历史见 `docs/DESIGN.md`（已确认：A股、纯学习+测验、静态图、本地进度、图文+测验、Vue3+JS）；
 - 部署：纯静态产物，注意 `createWebHistory` 在子路径部署时需配置回退。
