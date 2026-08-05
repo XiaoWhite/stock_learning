@@ -50,7 +50,7 @@ npm test           # 运行全部测试（Vitest）
 
 ### 路由与页面
 
-5 个页面 + 404 兜底（`createWebHistory`）：
+5 个页面 + 404 兜底（`createWebHashHistory`）：
 
 | 路由 | 页面 | 说明 |
 |---|---|---|
@@ -60,7 +60,7 @@ npm test           # 运行全部测试（Vitest）
 | `/glossary` | GlossaryView | 术语词典 |
 | `/quiz-review` | QuizReviewView | 测验回顾 |
 
-注意 `createWebHistory` 在子路径部署时需要服务端回退到 `index.html`。
+路由使用 hash 模式（`createWebHashHistory`），URL 形如 `/#/lesson/m1-l1`。配合 `vite.config.js` 中 `base: './'`（相对路径打包），任意子路径（如 GitHub Pages）部署均无需服务端回退、刷新不 404。
 
 ### 图表
 

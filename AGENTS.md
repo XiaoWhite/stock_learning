@@ -59,4 +59,4 @@ npm test           # 运行全部测试（内容完整性 + 进度存储 + 页�
 ## 其他
 
 - 产品决策历史见 `docs/DESIGN.md`（已确认：A股、纯学习+测验、静态图、本地进度、图文+测验、Vue3+JS）；
-- 部署：纯静态产物，注意 `createWebHistory` 在子路径部署时需配置回退。
+- 部署：纯静态产物，路由为 hash 模式（`createWebHashHistory`）+ `vite.config.js` 相对 base（`base: './'`），子路径部署（如 GitHub Pages）无需服务端回退。

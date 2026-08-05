@@ -162,7 +162,7 @@ npm test           # 运行全部测试（内容完整性 + 进度存储 + 页�
 本项目是纯静态站点，构建产物在 `dist/`，可直接部署到：
 - Vercel / Netlify（build: `npm run build`，output: `dist`）；
 - 任意静态服务器 / Nginx；
-- 由于使用 `createWebHistory`，若部署在子路径需在服务端配置 history 回退到 `index.html`（或改用 hash 模式）。
+- 路由为 hash 模式（`createWebHashHistory`），且 `vite.config.js` 设了 `base: './'`（相对路径打包）。因此子路径部署（如 GitHub Pages）无需服务端回退，刷新/直达任意子路由均不 404。
 
 ---
 
