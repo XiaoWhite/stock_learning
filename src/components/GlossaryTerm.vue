@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { getGlossaryTerm } from '../data/glossary.js'
 
 const props = defineProps({
@@ -11,6 +11,12 @@ const open = ref(false)
 const toggle = () => {
   if (info) open.value = !open.value
 }
+const close = () => {
+  open.value = false
+}
+
+onMounted(() => document.addEventListener('click', close))
+onBeforeUnmount(() => document.removeEventListener('click', close))
 </script>
 
 <template>

@@ -10,6 +10,9 @@
   --green: #18a058;
   --radius: 14px;
   --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  /* 布局常量：用于让课程页左侧目录的 sticky 吸附位置与自然位置一致 */
+  --header-h: 61px; /* 顶部导航总高（60px 内容 + 1px 边框） */
+  --main-pad-top: 28px; /* 主体内容顶部留白 */
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +41,7 @@ a { color: inherit; text-decoration: none; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: calc(var(--header-h) - 1px); }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
 .logo-mark { font-size: 22px; }
 .main-nav { display: flex; gap: 6px; }
@@ -53,7 +56,7 @@ a { color: inherit; text-decoration: none; }
 .main-nav a.router-link-active { color: var(--primary); background: #eef3ff; font-weight: 600; }
 
 /* ---------- Main / footer ---------- */
-.site-main { min-height: calc(100vh - 240px); padding: 28px 0 60px; }
+.site-main { min-height: calc(100vh - 240px); padding: var(--main-pad-top) 0 60px; }
 .site-footer { border-top: 1px solid var(--border); background: #fff; padding: 28px 0; }
 .footer-disclaimer { font-size: 13px; color: var(--text-2); margin: 0 0 8px; }
 .footer-meta { font-size: 12px; color: #9ca3af; margin: 0; }
@@ -86,6 +89,8 @@ a { color: inherit; text-decoration: none; }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
 
 /* ---------- Home ---------- */
+.home { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
 .hero {
   background: linear-gradient(135deg, #1e3a8a 0%, #2f6fed 55%, #38bdf8 100%);
   color: #fff;
@@ -187,8 +192,8 @@ a { color: inherit; text-decoration: none; }
 .lesson-page { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
 .lesson-sidebar {
   position: sticky;
-  top: 80px;
-  max-height: calc(100vh - 100px);
+  top: calc(var(--header-h) + var(--main-pad-top));
+  max-height: calc(100vh - var(--header-h) - var(--main-pad-top) - 20px);
   overflow-y: auto;
   background: var(--card);
   border: 1px solid var(--border);

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import RichText from './RichText.vue'
 
 const props = defineProps({
@@ -11,6 +11,9 @@ const emit = defineEmits(['finish'])
 
 const answers = ref({})
 const submitted = ref(false)
+
+// 题目变化（切换课程）时重置作答状态，避免上一节的答案残留
+watch(() => props.questions, reset)
 
 const results = computed(() => {
   if (!submitted.value) return []
