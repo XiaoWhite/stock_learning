@@ -14,7 +14,7 @@
 
 ## 技术栈
 
-Vue 3 (Composition API) · Vite · Vue Router · Pinia · Vitest · 纯手写 CSS
+Vue 3 (Composition API) · Vite · Vue Router · Pinia · Vitest · SCSS（CSS 变量双主题，支持 light/dark 切换）
 
 ## 快速开始
 
@@ -36,7 +36,7 @@ src/
 │   └── modules/        # module1~7 课程内容
 ├── components/         # RichText / GlossaryTerm / KLineChart / LineChart / QuizCard / LessonBlocks / ProgressBar
 ├── views/              # Home / CourseList / Lesson / Glossary / QuizReview
-├── stores/progress.js  # Pinia 进度 store（localStorage 持久化）
+├── stores/             # Pinia stores（progress 进度 / theme 主题切换）
 └── router/index.js     # 路由
 ```
 

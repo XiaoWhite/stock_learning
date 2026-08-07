@@ -89,3 +89,57 @@ function reset() {
     </div>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.quiz-card { margin-top: 32px; border-top: 2px dashed var(--border); padding-top: 24px; }
+.quiz-head { display: flex; align-items: center; justify-content: space-between; }
+.quiz-head h3 { margin: 0 0 14px; font-size: 20px; }
+.quiz-score { font-weight: 700; color: var(--primary); }
+.quiz-item { margin-bottom: 26px; }
+.quiz-question { font-size: 16px; font-weight: 600; margin: 0 0 12px; display: flex; gap: 8px; }
+.q-no {
+  background: var(--primary);
+  color: var(--on-primary);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.quiz-options { display: grid; gap: 8px; }
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.quiz-option:hover:not(.submitted) { border-color: var(--primary); }
+.quiz-option.selected { border-color: var(--primary); background: var(--accent-bg); }
+.quiz-option.correct { border-color: var(--green); background: var(--correct-bg); }
+.quiz-option.wrong { border-color: var(--red); background: var(--wrong-bg); }
+.opt-label { font-weight: 700; color: var(--text-2); }
+.opt-mark { margin-left: auto; font-weight: 800; }
+.quiz-option.correct .opt-mark { color: var(--green); }
+.quiz-option.wrong .opt-mark { color: var(--red); }
+.quiz-explain {
+  margin-top: 10px;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.quiz-explain p { margin: 2px 0 0; }
+.quiz-actions { margin-top: 16px; }
+</style>

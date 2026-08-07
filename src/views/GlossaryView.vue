@@ -38,3 +38,32 @@ const results = computed(() => searchGlossary(keyword.value))
     <p v-if="!results.length" class="empty">没有找到「{{ keyword }}」相关的词条，换个关键词试试～</p>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.search-box { margin-bottom: 16px; }
+.search-input {
+  width: 100%;
+  max-width: 460px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-input:focus { border-color: var(--primary); }
+.glossary-count { color: var(--text-2); font-size: 13px; margin: 0 0 16px; }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.glossary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.glossary-card h3 { margin: 0 0 8px; font-size: 18px; color: var(--primary); }
+.glossary-short { margin: 0 0 10px; font-size: 14px; }
+.glossary-analogy { margin: 0 0 10px; font-size: 13px; color: var(--text-2); background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+.glossary-related { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>

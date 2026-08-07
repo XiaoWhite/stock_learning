@@ -1,0 +1,6 @@
+// ===== 全局样式入口 =====
+// 由 src/main.js 引入。仅包含主题变量与跨组件通用样式，
+// 组件专属样式位于各 .vue 文件的 <style lang="scss" scoped> 中。
+@use './variables';
+@use './base';
+@use './utilities';

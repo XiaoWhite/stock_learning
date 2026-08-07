@@ -51,3 +51,24 @@ const totalQ = computed(() => records.value.reduce((s, r) => s + r.score.total, 
     </div>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.review-summary { margin-bottom: 16px; color: var(--text-2); }
+.review-list { display: grid; gap: 8px; }
+.review-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: all 0.15s;
+}
+.review-item:hover { border-color: var(--primary); }
+.review-info { display: flex; flex-direction: column; }
+.review-lesson { font-weight: 600; }
+.review-date { font-size: 12px; color: var(--text-2); }
+.review-score { font-weight: 800; color: var(--primary); }
+.review-score.full { color: var(--green); }
+</style>

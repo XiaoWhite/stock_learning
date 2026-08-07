@@ -40,7 +40,8 @@ npm test           # 运行全部测试（内容完整性 + 进度存储 + 页�
 ## 开发约定
 
 - 使用 JavaScript（**不要**擅自引入 TypeScript）；组件统一 `<script setup>` + Composition API；
-- 样式为纯手写 CSS（`src/assets/styles.css`），不引入 UI 组件库；沿用现有设计变量（`--primary` 等）；
+- 样式使用 SCSS：全局公共样式在 `src/assets/styles/`（入口 `main.scss` + `_variables.scss` 主题变量 / `_base.scss` / `_utilities.scss`），组件专属样式放各 `.vue` 的 `<style lang="scss" scoped>`；不引入 UI 组件库；沿用设计变量（`--primary` 等）；
+- 主题：light/dark 两套 CSS 变量（`:root` 与 `[data-theme="dark"]`），由 `src/stores/theme.js` 管理切换，持久化键 `stock-beginner-theme-v1`，默认跟随系统偏好；
 - 内容新增/修改后**必须**运行 `npm test`，测试会自动校验：id 唯一、字段齐全、答案越界、`[[术语]]` 引用存在于词典、related 关联词有效；
 - 术语词典新增词条时，`related` 中的词也必须是词典词条或别名。
 

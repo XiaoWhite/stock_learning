@@ -9,7 +9,8 @@ const props = defineProps({
 const W = 640
 const PAD = { top: 24, right: 24, bottom: 36, left: 40 }
 
-const COLORS = ['#e0454b', '#2f6fed', '#f59e0b', '#10b981', '#8b5cf6']
+// 用 CSS 变量引用调色板，light/dark 主题自动适配
+const COLORS = ['var(--red)', 'var(--primary)', 'var(--amber)', 'var(--chart-teal)', 'var(--chart-violet)']
 
 const layout = computed(() => {
   const xLabels = props.data.xLabels || []
@@ -52,7 +53,7 @@ const layout = computed(() => {
       <text :x="layout.x(i)" :y="height - 10" class="axis-label" text-anchor="middle">{{ lab }}</text>
     </g>
     <g v-if="layout.lines.length > 1">
-      <rect :x="W - PAD.right - 150" :y="8" width="146" height="20 + 18 * layout.lines.length" fill="#ffffff" opacity="0.85" rx="6" />
+      <rect :x="W - PAD.right - 150" :y="8" width="146" height="20 + 18 * layout.lines.length" fill="var(--card)" opacity="0.85" rx="6" />
       <g v-for="(line, si) in layout.lines" :key="'lg' + si">
         <circle :cx="W - PAD.right - 138" :cy="20 + 18 * si" r="4" :fill="line.color" />
         <text :x="W - PAD.right - 126" :y="24 + 18 * si" class="legend-text">{{ line.name }}</text>
@@ -60,3 +61,7 @@ const layout = computed(() => {
     </g>
   </svg>
 </template>
+
+<style lang="scss" scoped>
+.line-chart { display: block; }
+</style>

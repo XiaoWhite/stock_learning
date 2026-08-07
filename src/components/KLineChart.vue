@@ -25,7 +25,8 @@ const layout = computed(() => {
 
   const items = props.candles.map((c, i) => {
     const up = c.c >= c.o
-    const color = up ? '#e0454b' : '#18a058'
+    // A 股习惯红涨绿跌；用 CSS 变量引用，light/dark 主题自动适配
+    const color = up ? 'var(--red)' : 'var(--green)'
     const bodyTop = y(Math.max(c.o, c.c))
     const bodyH = Math.max(Math.abs(y(c.o) - y(c.c)), 2)
     return {
@@ -75,3 +76,7 @@ const layout = computed(() => {
     </text>
   </svg>
 </template>
+
+<style lang="scss" scoped>
+.kline-chart { display: block; }
+</style>

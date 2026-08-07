@@ -1,0 +1,139 @@
+// ===== 主题变量（CSS custom properties）=====
+// light 为默认主题（:root），dark 通过 [data-theme="dark"] 覆盖。
+// 页面切换由 src/stores/theme.js + index.html 内联脚本设置 data-theme 属性，
+// 持久化键：stock-beginner-theme-v1
+
+:root {
+  color-scheme: light;
+
+  /* 品牌色 */
+  --primary: #2f6fed;
+  --primary-dark: #1e56c8;
+
+  /* 基础背景 / 文字 / 边框 */
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --text-2: #6b7280;
+  --text-3: #9ca3af;
+  --border: #e5e7eb;
+
+  /* A 股红涨绿跌 */
+  --red: #e0454b;
+  --green: #18a058;
+
+  /* 强调色浅底（导航 hover/选中、侧栏当前项、测验选中、关联词条） */
+  --accent-bg: #eef3ff;
+  --accent-bg-strong: #dbe7ff;
+
+  /* 顶栏玻璃拟态背景 */
+  --header-bg: rgba(255, 255, 255, 0.92);
+
+  /* 主色按钮 / 徽标上的白色前景 */
+  --on-primary: #ffffff;
+  --btn-disabled: #a5c0f5;
+
+  /* 内容卡片浅色底（学习目标 / 类比 / 提示 / 小结 / 测验状态 / 表格 / 图表） */
+  --objectives-bg: #f0f6ff;
+  --objectives-border: #d6e4ff;
+  --objective-text: #374151;
+  --analogy-bg: #fffaf0;
+  --analogy-border: #fde68a;
+  --analogy-title: #b45309;
+  --tip-bg: #fff1f2;
+  --tip-border: #fecdd3;
+  --tip-title: #be123c;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --success-text: #15803d;
+  --correct-bg: #ecfdf5;
+  --wrong-bg: #fef2f2;
+  --table-th-bg: #f3f4f6;
+  --table-hover-bg: #fafbfc;
+  --done-bg: #f7fbf8;
+  --chart-card-bg: #ffffff;
+
+  /* 折线图多系列调色板 */
+  --amber: #f59e0b;
+  --chart-teal: #10b981;
+  --chart-violet: #8b5cf6;
+
+  /* hero 渐变 */
+  --hero-grad-start: #1e3a8a;
+  --hero-grad-mid: #2f6fed;
+  --hero-grad-end: #38bdf8;
+
+  /* 侧栏圆点边框 */
+  --side-dot-border: #d1d5db;
+
+  /* 阴影 / 遮罩 */
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --shadow-popover: 0 12px 32px rgba(15, 23, 42, 0.16);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.3);
+  --mask: rgba(15, 23, 42, 0.55);
+
+  /* 布局常量：用于让课程页左侧目录的 sticky 吸附位置与自然位置一致 */
+  --header-h: 61px; /* 顶部导航总高（60px 内容 + 1px 边框） */
+  --main-pad-top: 28px; /* 主体内容顶部留白 */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #5b8df5;
+  --primary-dark: #3b6fe0;
+
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  --border: #334155;
+
+  --red: #f0565c;
+  --green: #22c073;
+
+  --accent-bg: rgba(91, 141, 245, 0.14);
+  --accent-bg-strong: rgba(91, 141, 245, 0.24);
+
+  --header-bg: rgba(15, 23, 42, 0.92);
+
+  --on-primary: #ffffff;
+  --btn-disabled: #33507a;
+
+  --objectives-bg: rgba(91, 141, 245, 0.12);
+  --objectives-border: rgba(91, 141, 245, 0.3);
+  --objective-text: #cbd5e1;
+  --analogy-bg: rgba(251, 191, 36, 0.08);
+  --analogy-border: rgba(251, 191, 36, 0.3);
+  --analogy-title: #fbbf24;
+  --tip-bg: rgba(244, 63, 94, 0.08);
+  --tip-border: rgba(244, 63, 94, 0.3);
+  --tip-title: #fb7185;
+  --success-bg: rgba(34, 197, 94, 0.08);
+  --success-border: rgba(34, 197, 94, 0.3);
+  --success-text: #4ade80;
+  --correct-bg: rgba(34, 197, 94, 0.1);
+  --wrong-bg: rgba(240, 86, 92, 0.1);
+  --table-th-bg: #334155;
+  --table-hover-bg: #2a3a52;
+  --done-bg: #16281f;
+  --chart-card-bg: #1e293b;
+
+  --amber: #fbbf24;
+  --chart-teal: #2dd4bf;
+  --chart-violet: #a78bfa;
+
+  --hero-grad-start: #0f2552;
+  --hero-grad-mid: #1e56c8;
+  --hero-grad-end: #0b8bc4;
+
+  --side-dot-border: #475569;
+
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --mask: rgba(0, 0, 0, 0.6);
+}

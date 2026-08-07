@@ -75,5 +75,6 @@ npm test           # 运行全部测试（Vitest）
 ## 开发约定
 
 - 使用 JavaScript（**不要**引入 TypeScript）；组件统一 `<script setup>` + Composition API
-- 样式为纯手写 CSS（`src/assets/styles.css`），不引入 UI 组件库；沿用设计变量（`--primary` 等），主色清爽蓝/绿，图表遵循 A 股习惯红涨绿跌
+- 样式使用 SCSS：全局公共样式在 `src/assets/styles/`（入口 `main.scss` + `_variables.scss` 主题变量 / `_base.scss` 基础与按钮 / `_utilities.scss` 跨组件工具类），组件专属样式放各 `.vue` 文件的 `<style lang="scss" scoped>`；不引入 UI 组件库；沿用设计变量（`--primary` 等），主色清爽蓝/绿，图表遵循 A 股习惯红涨绿跌
+- 主题：light/dark 两套 CSS 变量（`_variables.scss` 的 `:root` 与 `[data-theme="dark"]`），顶栏按钮切换（`src/stores/theme.js`），持久化键 `stock-beginner-theme-v1`，默认跟随系统偏好
 - 合规红线：内容不得构成投资建议（不荐股、不荐基金、不承诺收益、不提供买卖指令）；免责声明（首页须知、首次弹窗、页脚）必须保留；模块六风险教育必须完整保留，不可跳过或删除

@@ -1,0 +1,18 @@
+// ===== 跨组件共用工具类 =====
+// 这些类同时被多个组件使用，因此保留在全局；若迁移到某个组件 scoped 会导致其它组件丢样式。
+
+.empty { text-align: center; color: var(--text-2); padding: 40px 0; }
+
+.related-chip {
+  font-size: 12px;
+  color: var(--primary);
+  background: var(--accent-bg);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.related-chip:hover { background: var(--accent-bg-strong); }
+
+/* SVG 图表辅助（KLineChart / LineChart 共用坐标轴、网格线、图例文字） */
+.grid-line { stroke: var(--border); }
+.axis-label { fill: var(--text-2); font-size: 11px; }
+.legend-text { fill: var(--text); font-size: 12px; }

@@ -79,3 +79,76 @@ function allLessonIds() {
     </section>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.home { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--hero-grad-start) 0%, var(--hero-grad-mid) 55%, var(--hero-grad-end) 100%);
+  color: var(--on-primary);
+  border-radius: 20px;
+  padding: 48px 40px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 36px; letter-spacing: 1px; }
+.hero-sub { font-size: 16px; opacity: 0.92; margin: 0 0 26px; }
+.hero-actions { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.hero-actions .btn-ghost { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+.hero-actions .btn-ghost:hover { background: rgba(255, 255, 255, 0.28); }
+.hero-progress { max-width: 520px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; opacity: 0.95; }
+
+.section-title { font-size: 22px; margin: 0 0 4px; }
+.section-desc { color: var(--text-2); margin: 0 0 20px; }
+
+.module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 44px; }
+.module-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.module-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+.module-top { display: flex; justify-content: space-between; align-items: center; }
+.module-index { font-size: 26px; font-weight: 800; color: var(--accent, var(--primary)); }
+.module-count { font-size: 12px; color: var(--text-2); background: var(--bg); padding: 2px 10px; border-radius: 999px; }
+.module-card h3 { margin: 4px 0 0; font-size: 18px; }
+.module-card p { margin: 0; font-size: 13px; color: var(--text-2); flex: 1; }
+.module-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13px; color: var(--text-2); }
+.module-arrow { color: var(--accent, var(--primary)); font-weight: 700; }
+
+.disclaimer-notes { margin-top: 8px; }
+.note-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.note-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+.note-card span { font-size: 22px; }
+.note-card p { margin: 0; color: var(--text-2); }
+
+@media (max-width: 860px) {
+  .hero { padding: 32px 24px; }
+  .hero h1 { font-size: 28px; }
+}
+</style>

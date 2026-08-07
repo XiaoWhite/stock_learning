@@ -40,3 +40,34 @@ const store = useProgressStore()
     </section>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.module-section { margin-bottom: 36px; }
+.module-head { display: flex; align-items: center; gap: 12px; }
+.module-badge { color: var(--on-primary); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; }
+.module-head h2 { margin: 0; font-size: 20px; }
+.module-done-meta { margin-left: auto; color: var(--text-2); font-size: 13px; }
+.module-subtitle { color: var(--text-2); margin: 4px 0 14px; font-size: 14px; }
+
+.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lesson-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: all 0.15s;
+}
+.lesson-link:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+.lesson-no { font-weight: 800; color: var(--primary); font-size: 15px; width: 32px; }
+.lesson-info { flex: 1; display: flex; flex-direction: column; }
+.lesson-title { font-weight: 600; }
+.lesson-obj { font-size: 13px; color: var(--text-2); }
+.lesson-state { font-size: 13px; }
+.done-mark { color: var(--green); font-weight: 600; }
+.quiz-mark { color: var(--primary); }
+.todo-mark { color: var(--text-3); }
+.lesson-list li.done .lesson-link { background: var(--done-bg); }
+</style>

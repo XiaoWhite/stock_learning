@@ -72,7 +72,7 @@ src/
 │   ├── QuizCard.vue        # 测验组件
 │   └── ProgressBar.vue     # 进度条
 ├── views/                  # 5 个页面视图
-└── assets/styles.css       # 全局样式（纯手写 CSS）
+└── assets/styles/          # 全局 SCSS（main.scss 入口 + _variables/_base/_utilities partials）
 ```
 
 ### 数据流
