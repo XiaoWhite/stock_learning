@@ -20,12 +20,18 @@ defineProps({
         </div>
       </div>
       <div v-else-if="b.type === 'analogy'" class="block-analogy">
-        <div class="analogy-title">💡 {{ b.title || '生活类比' }}</div>
-        <p><RichText :text="b.text" /></p>
+        <div class="block-icon">💡</div>
+        <div class="block-content">
+          <div class="block-title">{{ b.title || '生活类比' }}</div>
+          <p><RichText :text="b.text" /></p>
+        </div>
       </div>
       <div v-else-if="b.type === 'tip'" class="block-tip">
-        <div class="tip-title">⚠️ {{ b.title || '新手提醒' }}</div>
-        <p><RichText :text="b.text" /></p>
+        <div class="block-icon">💡</div>
+        <div class="block-content">
+          <div class="block-title">{{ b.title || '投资小贴士' }}</div>
+          <p><RichText :text="b.text" /></p>
+        </div>
       </div>
       <div v-else-if="b.type === 'table'" class="block-table">
         <table>
@@ -40,49 +46,197 @@ defineProps({
         </table>
       </div>
       <figure v-else-if="b.type === 'chart'" class="block-chart">
-        <KLineChart v-if="b.kind === 'kline' || b.kind === 'kline-shapes'" :candles="b.data.candles" />
-        <LineChart v-else-if="b.kind === 'line'" :data="b.data" />
-        <figcaption v-if="b.caption" class="chart-caption"><RichText :text="b.caption" /></figcaption>
+        <div class="chart-card">
+          <div v-if="b.title" class="chart-title">{{ b.title }}</div>
+          <div class="chart-svg-wrap">
+            <KLineChart
+              v-if="b.kind === 'kline' || b.kind === 'kline-shapes'"
+              :candles="b.data.candles"
+            />
+            <LineChart v-else-if="b.kind === 'line'" :data="b.data" />
+          </div>
+          <figcaption v-if="b.caption" class="chart-caption"><RichText :text="b.caption" /></figcaption>
+        </div>
       </figure>
     </template>
   </div>
 </template>
 
 <style lang="scss" scoped>
-.block-h2 { font-size: 21px; margin: 30px 0 10px; padding-top: 6px; }
-.block-p { margin: 12px 0; font-size: 16px; }
-.block-list { margin: 12px 0; display: grid; gap: 8px; }
-.list-item { display: flex; gap: 10px; font-size: 16px; }
-.list-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); margin-top: 11px; flex-shrink: 0; }
+.lesson-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
+/* ============ 段落 ============ */
+.block-p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+/* ============ 二级标题 ============ */
+.block-h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 16px 0 0;
+  padding-top: 10px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* ============ 列表 ============ */
+.block-list {
+  display: grid;
+  gap: 8px;
+}
+.list-item {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+.list-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: 11px;
+  flex-shrink: 0;
+}
+
+/* ============ 类比卡片（黄色） ============ */
 .block-analogy {
   background: var(--analogy-bg);
   border: 1px solid var(--analogy-border);
-  border-radius: 12px;
-  padding: 14px 18px;
-  margin: 16px 0;
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
 }
-.analogy-title { font-weight: 700; color: var(--analogy-title); margin-bottom: 4px; }
-.block-analogy p { margin: 0; font-size: 15px; }
+.block-analogy::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--yellow);
+}
 
+/* ============ 提示卡片（黄色） ============ */
 .block-tip {
-  background: var(--tip-bg);
-  border: 1px solid var(--tip-border);
-  border-radius: 12px;
-  padding: 14px 18px;
-  margin: 16px 0;
+  background: var(--analogy-bg);
+  border: 1px solid var(--analogy-border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
 }
-.tip-title { font-weight: 700; color: var(--tip-title); margin-bottom: 4px; }
-.block-tip p { margin: 0; font-size: 15px; }
+.block-tip::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--yellow);
+}
+.block-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+.block-content {
+  flex: 1;
+  min-width: 0;
+}
+.block-title {
+  font-weight: 700;
+  color: var(--analogy-title);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.block-analogy p,
+.block-tip p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
 
-.block-table { margin: 16px 0; overflow-x: auto; }
-.block-table table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); }
-.block-table th { background: var(--table-th-bg); text-align: left; padding: 10px 14px; font-weight: 600; }
-.block-table td { border-bottom: 1px solid var(--border); padding: 10px 14px; }
+/* ============ 表格卡片 ============ */
+.block-table {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 4px 0;
+  overflow-x: auto;
+  box-shadow: var(--shadow-card);
+}
+.block-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card);
+}
+.block-table th {
+  background: var(--table-th-bg);
+  text-align: left;
+  padding: 12px 20px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.block-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  color: var(--text-2);
+}
 .block-table tr:last-child td { border-bottom: none; }
 .block-table tr:hover td { background: var(--table-hover-bg); }
 
-.block-chart { margin: 20px 0; }
-.block-chart svg { width: 100%; height: auto; background: var(--chart-card-bg); border: 1px solid var(--border); border-radius: 12px; }
-.chart-caption { text-align: center; font-size: 13px; color: var(--text-2); margin-top: 8px; }
+/* ============ 图表卡片 ============ */
+.block-chart { margin: 0; }
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+}
+.chart-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.chart-svg-wrap {
+  background: var(--chart-card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.chart-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chart-caption {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-3);
+  margin-top: 12px;
+  margin-bottom: 0;
+}
 </style>

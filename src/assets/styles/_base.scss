@@ -16,12 +16,12 @@ html, body {
 
 a { color: inherit; text-decoration: none; }
 
-.container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.container { max-width: var(--container-max, 1200px); margin: 0 auto; padding: 0 24px; }
 
 /* ---------- 页面容器与页头 ---------- */
-.page { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.page { max-width: var(--container-max, 1200px); margin: 0 auto; padding: 0 24px; }
 .page-head { margin-bottom: 24px; }
-.page-head h1 { margin: 0 0 6px; font-size: 28px; }
+.page-head h1 { margin: 0 0 6px; font-size: 32px; font-weight: 700; line-height: 1.3; }
 .page-head p { margin: 0; color: var(--text-2); }
 
 /* ---------- 按钮 ---------- */
@@ -45,3 +45,37 @@ a { color: inherit; text-decoration: none; }
 .btn-primary:disabled { background: var(--btn-disabled); cursor: not-allowed; }
 .btn-ghost { background: var(--card); color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+/* DESIGN-SPEC §4.5：渐变主按钮（首页 hero 使用） */
+.btn-gradient {
+  background: var(--btn-gradient);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-glow);
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-gradient:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+/* DESIGN-SPEC §4.6/4.7：Glow 线和玻璃拟态面板（首页 hero 玻璃面板使用） */
+.glow-line { height: 1px; background: var(--glow); }
+.glow-line-strong { height: 1px; background: var(--glow-strong); }
+.glass-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 860px) {
+  .container, .page { padding: 0 16px; }
+}

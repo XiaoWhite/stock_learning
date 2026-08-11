@@ -5,8 +5,7 @@ import {
   getLessonById,
   getModuleOfLesson,
   getPrevNextLesson,
-  modules,
-  moduleColors
+  modules
 } from '../data/courses.js'
 import LessonBlocks from '../components/LessonBlocks.vue'
 import QuizCard from '../components/QuizCard.vue'
@@ -18,6 +17,12 @@ const props = defineProps({
 const store = useProgressStore()
 const lesson = computed(() => getLessonById(props.id))
 const module = computed(() => getModuleOfLesson(props.id))
+const moduleIndex = computed(() => modules.findIndex((m) => m.id === module.value?.id) + 1)
+const lessonIndex = computed(() => {
+  if (!module.value || !lesson.value) return 0
+  return module.value.lessons.findIndex((l) => l.id === lesson.value.id) + 1
+})
+const totalLessons = computed(() => module.value?.lessons.length || 0)
 const nav = computed(() => getPrevNextLesson(props.id))
 const quizScore = ref(store.getQuizScore(props.id))
 
@@ -26,86 +31,87 @@ watch(() => props.id, () => {
   quizScore.value = store.getQuizScore(props.id)
 })
 
-function onQuizFinish({ score, total }) {
-  store.recordQuizScore(props.id, score, total)
-  quizScore.value = { score, total }
+function onQuizFinish(payload) {
+  // payload: { score, total, answers?: number[] }
+  // 兼容旧调用（只传 { score, total }）
+  const { score, total, answers } = payload || {}
+  store.recordQuizScore(props.id, score, total, answers)
+  quizScore.value = { score, total, answers: answers || [] }
 }
 </script>
 
 <template>
   <div v-if="lesson" class="lesson-page">
-    <aside class="lesson-sidebar">
-      <div v-for="(m, mi) in modules" :key="m.id" class="side-module">
-        <div class="side-module-title" :style="{ borderColor: moduleColors[m.id] }">
-          {{ mi + 1 }}. {{ m.title }}
-        </div>
-        <RouterLink
-          v-for="l in m.lessons"
-          :key="l.id"
-          :to="`/lesson/${l.id}`"
-          class="side-lesson"
-          :class="{ active: l.id === lesson.id, done: store.isLessonCompleted(l.id) }"
-        >
-          <span class="side-dot" :style="{ background: store.isLessonCompleted(l.id) ? 'var(--green)' : 'transparent' }"></span>
-          {{ l.title }}
-        </RouterLink>
+    <!-- 面包屑 -->
+    <nav class="breadcrumb">
+      <RouterLink to="/">首页</RouterLink>
+      <span class="sep">/</span>
+      <RouterLink to="/courses">课程</RouterLink>
+      <span class="sep">/</span>
+      <RouterLink v-if="module" to="/courses">{{ module.title }}</RouterLink>
+      <span class="sep">/</span>
+      <span class="current">第{{ lessonIndex }}节</span>
+    </nav>
+
+    <!-- 章节标题 -->
+    <header class="lesson-head">
+      <span
+        class="lesson-badge"
+        :style="{ '--accent': `var(--m${moduleIndex})` }"
+      >
+        第{{ lessonIndex }}课
+      </span>
+      <h1 class="lesson-title">{{ lesson.title }}</h1>
+      <div class="lesson-meta">
+        <span class="meta-item">约 5 分钟</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-item">进度 {{ lessonIndex }}/{{ totalLessons }}</span>
       </div>
-    </aside>
+    </header>
 
-    <main class="lesson-main">
-      <nav class="breadcrumb">
-        <RouterLink to="/">首页</RouterLink> /
-        <RouterLink to="/courses">课程</RouterLink> /
-        <span>{{ module?.title }}</span>
-      </nav>
+    <!-- 课程正文 + 测验 -->
+    <article class="lesson-body">
+      <LessonBlocks :blocks="lesson.blocks" />
 
-      <article class="lesson-card">
-        <header class="lesson-header">
-          <span class="lesson-module-tag" :style="{ background: moduleColors[module?.id] }">
-            {{ module?.title }}
-          </span>
-          <h1>{{ lesson.title }}</h1>
-          <div v-if="lesson.objectives?.length" class="objectives">
-            <div class="objectives-title">学完这节课，你将能够</div>
-            <ul>
-              <li v-for="(o, i) in lesson.objectives" :key="i">{{ o }}</li>
-            </ul>
-          </div>
-        </header>
+      <!-- 本节小结 -->
+      <section v-if="lesson.summary?.length" class="lesson-summary">
+        <h2>本节小结</h2>
+        <ul>
+          <li v-for="(s, i) in lesson.summary" :key="i">{{ s }}</li>
+        </ul>
+      </section>
 
-        <LessonBlocks :blocks="lesson.blocks" />
+      <!-- 小测验 -->
+      <section class="lesson-quiz">
+        <QuizCard :questions="lesson.quiz" @finish="onQuizFinish" />
+      </section>
+    </article>
 
-        <section class="lesson-quiz">
-          <QuizCard :questions="lesson.quiz" @finish="onQuizFinish" />
-          <div v-if="quizScore" class="quiz-record">
-            最近成绩：{{ quizScore.score }}/{{ quizScore.total }}
-          </div>
-        </section>
-
-        <section v-if="lesson.summary?.length" class="lesson-summary">
-          <h2>📌 本节小结</h2>
-          <ul>
-            <li v-for="(s, i) in lesson.summary" :key="i">{{ s }}</li>
-          </ul>
-        </section>
-
-        <footer class="lesson-footer">
-          <button
-            type="button"
-            class="btn"
-            :class="store.isLessonCompleted(lesson.id) ? 'btn-ghost' : 'btn-primary'"
-            @click="store.toggleLessonComplete(lesson.id, !store.isLessonCompleted(lesson.id))"
-          >
-            {{ store.isLessonCompleted(lesson.id) ? '✓ 标记为未完成' : '完成本节' }}
-          </button>
-          <div class="lesson-nav">
-            <RouterLink v-if="nav.prev" :to="`/lesson/${nav.prev.id}`" class="btn btn-ghost">← 上一节：{{ nav.prev.title }}</RouterLink>
-            <RouterLink v-if="nav.next" :to="`/lesson/${nav.next.id}`" class="btn btn-primary">下一节：{{ nav.next.title }} →</RouterLink>
-            <RouterLink v-else to="/courses" class="btn btn-primary">完成全部课程 →</RouterLink>
-          </div>
-        </footer>
-      </article>
-    </main>
+    <!-- 上下页 -->
+    <nav class="lesson-nav">
+      <RouterLink
+        v-if="nav.prev"
+        :to="`/lesson/${nav.prev.id}`"
+        class="nav-btn nav-btn--ghost"
+      >
+        ← 上一节：{{ nav.prev.title }}
+      </RouterLink>
+      <span v-else class="nav-btn-spacer"></span>
+      <RouterLink
+        v-if="nav.next"
+        :to="`/lesson/${nav.next.id}`"
+        class="nav-btn nav-btn--primary"
+      >
+        下一节：{{ nav.next.title }} →
+      </RouterLink>
+      <RouterLink
+        v-else
+        to="/courses"
+        class="nav-btn nav-btn--primary"
+      >
+        完成全部课程 →
+      </RouterLink>
+    </nav>
   </div>
 
   <div v-else class="not-found page">
@@ -115,77 +121,171 @@ function onQuizFinish({ score, total }) {
 </template>
 
 <style lang="scss" scoped>
-.lesson-page { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
-.lesson-sidebar {
-  position: sticky;
-  top: calc(var(--header-h) + var(--main-pad-top));
-  max-height: calc(100vh - var(--header-h) - var(--main-pad-top) - 20px);
-  overflow-y: auto;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
+/* ============ 页面容器 ============ */
+.lesson-page {
+  max-width: var(--container-max, 1200px);
+  margin: 0 auto;
+  padding: 0 24px 60px;
 }
-.side-module { margin-bottom: 14px; }
-.side-module-title { font-weight: 700; font-size: 14px; padding-bottom: 8px; margin-bottom: 6px; border-left: 4px solid; padding-left: 10px; }
-.side-lesson {
+
+/* ============ 面包屑 ============ */
+.breadcrumb {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
   font-size: 13px;
-  color: var(--text-2);
+  color: var(--text-3);
+  margin-bottom: 14px;
 }
-.side-lesson:hover { background: var(--bg); color: var(--text); }
-.side-lesson.active { background: var(--accent-bg); color: var(--primary); font-weight: 600; }
-.side-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--side-dot-border); flex-shrink: 0; }
-
-.lesson-main { min-width: 0; }
-.breadcrumb { font-size: 13px; color: var(--text-2); margin-bottom: 12px; }
+.breadcrumb a {
+  color: var(--text-3);
+  transition: color 0.15s;
+}
 .breadcrumb a:hover { color: var(--primary); }
+.breadcrumb .sep { opacity: 0.5; }
+.breadcrumb .current { color: var(--text-2); }
 
-.lesson-card {
+/* ============ 章节标题 ============ */
+.lesson-head {
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lesson-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent, var(--primary));
+  color: var(--on-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.lesson-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.lesson-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.lesson-meta .meta-sep { opacity: 0.5; }
+.lesson-meta .meta-item { white-space: nowrap; }
+
+/* ============ 课程正文 ============ */
+.lesson-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ============ 本节小结 ============ */
+.lesson-summary {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 36px 40px;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
 }
-.lesson-header { margin-bottom: 24px; }
-.lesson-module-tag { color: var(--on-primary); border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; }
-.lesson-header h1 { margin: 12px 0 16px; font-size: 28px; }
-.objectives {
-  background: var(--objectives-bg);
-  border: 1px solid var(--objectives-border);
-  border-radius: 12px;
-  padding: 14px 18px;
+.lesson-summary h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.objectives-title { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-.objectives ul { margin: 0; padding-left: 20px; }
-.objectives li { font-size: 14px; color: var(--objective-text); margin: 2px 0; }
+.lesson-summary h2::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.lesson-summary ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lesson-summary li {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
 
-.quiz-record { margin-top: 12px; font-size: 14px; color: var(--text-2); }
-
-.lesson-summary {
+/* ============ 上下页 ============ */
+.lesson-nav {
   margin-top: 32px;
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
-  border-radius: 12px;
-  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
-.lesson-summary h2 { margin: 0 0 10px; font-size: 18px; color: var(--success-text); }
-.lesson-summary ul { margin: 0; padding-left: 20px; }
-.lesson-summary li { margin: 4px 0; }
+.nav-btn {
+  flex: 1;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-btn--ghost {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-2);
+}
+.nav-btn--ghost:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--accent-bg);
+}
+.nav-btn--primary {
+  background: var(--btn-gradient);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-glow);
+  border: none;
+}
+.nav-btn--primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.nav-btn-spacer { flex: 1; }
 
-.lesson-footer { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
-.lesson-nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+/* ============ 未找到 ============ */
+.not-found {
+  text-align: center;
+  padding-top: 60px;
+}
 
-.not-found { text-align: center; padding-top: 60px; }
-
+/* ============ 响应式 ============ */
 @media (max-width: 860px) {
-  .lesson-page { grid-template-columns: 1fr; }
-  .lesson-sidebar { position: static; max-height: none; }
-  .lesson-card { padding: 24px 20px; }
+  .lesson-page { padding: 0 16px 40px; }
+  .lesson-title { font-size: 26px; }
+  .lesson-nav { flex-direction: column; }
+  .nav-btn { width: 100%; }
+  .nav-btn-spacer { display: none; }
 }
 </style>

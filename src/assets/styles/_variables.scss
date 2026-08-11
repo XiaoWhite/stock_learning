@@ -2,38 +2,92 @@
 // light 为默认主题（:root），dark 通过 [data-theme="dark"] 覆盖。
 // 页面切换由 src/stores/theme.js + index.html 内联脚本设置 data-theme 属性，
 // 持久化键：stock-beginner-theme-v1
+//
+// 本次按 design-exports/DESIGN-SPEC.md 第 2 节的设计 Token 全量替换：
+//   1) 新增 light/dark 双主题完整 token（--primary-light、--primary-dark、--m1~--m7、--glow 等）
+//   2) 保留历史遗留变量（--analogy/tip/success 等课程内容卡专用色），用于 LessonView/QuizCard 等
+//      尚未改造的页面，避免本次只动首页时破坏其它页样式。
 
 :root {
   color-scheme: light;
 
-  /* 品牌色 */
-  --primary: #2f6fed;
-  --primary-dark: #1e56c8;
+  /* ====== DESIGN-SPEC：品牌强调色 ====== */
+  --primary: #2563EB;
+  --primary-light: #3B6EED;
+  --primary-dark: #1D4ED8;
 
-  /* 基础背景 / 文字 / 边框 */
-  --bg: #f6f8fb;
-  --card: #ffffff;
-  --text: #1f2937;
-  --text-2: #6b7280;
-  --text-3: #9ca3af;
-  --border: #e5e7eb;
-
-  /* A 股红涨绿跌 */
-  --red: #e0454b;
-  --green: #18a058;
-
-  /* 强调色浅底（导航 hover/选中、侧栏当前项、测验选中、关联词条） */
-  --accent-bg: #eef3ff;
-  --accent-bg-strong: #dbe7ff;
-
-  /* 顶栏玻璃拟态背景 */
+  /* ====== DESIGN-SPEC：背景 / 卡面 / 容器 ====== */
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
   --header-bg: rgba(255, 255, 255, 0.92);
+  --footer-bg: #FFFFFF;
 
-  /* 主色按钮 / 徽标上的白色前景 */
-  --on-primary: #ffffff;
-  --btn-disabled: #a5c0f5;
+  /* ====== DESIGN-SPEC：文字层级 ====== */
+  --text: #0F172A;       /* 主标题 */
+  --text-2: #475569;     /* 正文 */
+  --text-3: #64748B;     /* 次级 / 辅助 */
+  --text-muted: #64748B; /* 弱文字 */
 
-  /* 内容卡片浅色底（学习目标 / 类比 / 提示 / 小结 / 测验状态 / 表格 / 图表） */
+  /* ====== DESIGN-SPEC：边框 / 分隔线 ====== */
+  --border: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.10);
+  --divider: rgba(0, 0, 0, 0.06);
+
+  /* ====== DESIGN-SPEC：强调色浅底（导航选中、标签激活等） ====== */
+  --accent-bg: rgba(37, 99, 235, 0.12);
+  --accent-bg-strong: rgba(37, 99, 235, 0.20);
+
+  /* ====== DESIGN-SPEC：按钮 ====== */
+  --on-primary: #FFFFFF;
+  --btn-disabled: #93C5FD;
+  --btn-gradient: linear-gradient(135deg, #2563EB 0%, #3B6EED 100%);
+
+  /* ====== DESIGN-SPEC：A 股红涨绿跌（两套主题共用） ====== */
+  --red: #FF3B5C;
+  --green: #22C55E;
+  --yellow: #FFB800;
+
+  /* ====== DESIGN-SPEC：模块强调色（7 个模块各不同，两套主题共用） ====== */
+  --m1: #2563EB;  /* 模块1 蓝色 */
+  --m2: #22C55E;  /* 模块2 绿色 */
+  --m3: #3B6EED;  /* 模块3 蓝紫 */
+  --m4: #A854F8;  /* 模块4 紫色 */
+  --m5: #ED4899;  /* 模块5 粉色 */
+  --m6: #FF3B5C;  /* 模块6 红色 */
+  --m7: #14B8A5;  /* 模块7 青绿 */
+
+  /* ====== DESIGN-SPEC：内容卡片背景 ====== */
+  --table-th-bg: #F1F5F9;
+  --table-hover-bg: #F8FAFC;
+  --chart-card-bg: #FFFFFF;
+
+  /* ====== DESIGN-SPEC：Hero 渐变（Light 下使用柔和蓝） ====== */
+  --hero-grad-start: #2563EB;
+  --hero-grad-mid: #3B6EED;
+  --hero-grad-end: #60A5FA;
+
+  /* ====== DESIGN-SPEC：Glow 辉光渐变 ====== */
+  --glow: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.15) 50%, transparent 100%);
+  --glow-strong: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.35) 50%, transparent 100%);
+
+  /* ====== DESIGN-SPEC：阴影 ====== */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.40);
+  --mask: rgba(15, 23, 42, 0.55);
+
+  /* ====== DESIGN-SPEC：布局 ====== */
+  --header-h: 64px;
+  --main-pad-top: 32px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --container-max: 1200px;
+
+  /* ====== 历史遗留：课程内容卡专用色（未被 DESIGN-SPEC 收录，暂保留供 LessonView/LessonBlocks 使用） ====== */
   --objectives-bg: #f0f6ff;
   --objectives-border: #d6e4ff;
   --objective-text: #374151;
@@ -48,60 +102,73 @@
   --success-text: #15803d;
   --correct-bg: #ecfdf5;
   --wrong-bg: #fef2f2;
-  --table-th-bg: #f3f4f6;
-  --table-hover-bg: #fafbfc;
   --done-bg: #f7fbf8;
-  --chart-card-bg: #ffffff;
-
-  /* 折线图多系列调色板 */
   --amber: #f59e0b;
   --chart-teal: #10b981;
   --chart-violet: #8b5cf6;
-
-  /* hero 渐变 */
-  --hero-grad-start: #1e3a8a;
-  --hero-grad-mid: #2f6fed;
-  --hero-grad-end: #38bdf8;
-
-  /* 侧栏圆点边框 */
   --side-dot-border: #d1d5db;
-
-  /* 阴影 / 遮罩 */
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
-  --shadow-card-hover: 0 10px 30px rgba(15, 23, 42, 0.12);
-  --shadow-popover: 0 12px 32px rgba(15, 23, 42, 0.16);
-  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.3);
-  --mask: rgba(15, 23, 42, 0.55);
-
-  /* 布局常量：用于让课程页左侧目录的 sticky 吸附位置与自然位置一致 */
-  --header-h: 61px; /* 顶部导航总高（60px 内容 + 1px 边框） */
-  --main-pad-top: 28px; /* 主体内容顶部留白 */
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --primary: #5b8df5;
-  --primary-dark: #3b6fe0;
+  /* ====== DESIGN-SPEC：品牌强调色 ====== */
+  --primary: #00E5FF;
+  --primary-light: #33ECFF;
+  --primary-dark: #00B8D4;
 
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #e2e8f0;
-  --text-2: #94a3b8;
-  --text-3: #64748b;
-  --border: #334155;
+  /* ====== DESIGN-SPEC：背景 / 卡面 / 容器 ====== */
+  --bg: #060912;
+  --card: #0D1526;
+  --header-bg: rgba(11, 20, 33, 0.92);
+  --footer-bg: #040C14;
 
-  --red: #f0565c;
-  --green: #22c073;
+  /* ====== DESIGN-SPEC：文字层级 ====== */
+  --text: #F1F5F9;
+  --text-2: #BFCAD6;
+  --text-3: #94A3B8;
+  --text-muted: #64748B;
 
-  --accent-bg: rgba(91, 141, 245, 0.14);
-  --accent-bg-strong: rgba(91, 141, 245, 0.24);
+  /* ====== DESIGN-SPEC：边框 / 分隔线 ====== */
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.10);
+  --divider: rgba(255, 255, 255, 0.06);
 
-  --header-bg: rgba(15, 23, 42, 0.92);
+  /* ====== DESIGN-SPEC：强调色浅底 ====== */
+  --accent-bg: rgba(0, 229, 255, 0.12);
+  --accent-bg-strong: rgba(0, 229, 255, 0.20);
 
-  --on-primary: #ffffff;
-  --btn-disabled: #33507a;
+  /* ====== DESIGN-SPEC：按钮 ====== */
+  --on-primary: #050A17;
+  --btn-disabled: #1A3A4A;
+  --btn-gradient: linear-gradient(135deg, #00E5FF 0%, #00B8D4 100%);
 
+  /* ====== DESIGN-SPEC：内容色共用（红涨绿跌 / 模块色沿用 light） ====== */
+
+  /* ====== DESIGN-SPEC：内容卡片背景 ====== */
+  --table-th-bg: rgba(255, 255, 255, 0.03);
+  --table-hover-bg: rgba(255, 255, 255, 0.04);
+  --chart-card-bg: #0D1526;
+
+  /* ====== DESIGN-SPEC：Hero 渐变（Dark 下使用深蓝） ====== */
+  --hero-grad-start: #0A1A3A;
+  --hero-grad-mid: #0D2645;
+  --hero-grad-end: #0A1A3A;
+
+  /* ====== DESIGN-SPEC：Glow 辉光渐变 ====== */
+  --glow: linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.15) 50%, transparent 100%);
+  --glow-strong: linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.35) 50%, transparent 100%);
+
+  /* ====== DESIGN-SPEC：阴影 ====== */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 20px rgba(0, 229, 255, 0.40);
+  --mask: rgba(0, 0, 0, 0.6);
+
+  /* ====== 历史遗留：课程内容卡专用色（dark 沿用旧值，待后续页面统一改造时收敛） ====== */
   --objectives-bg: rgba(91, 141, 245, 0.12);
   --objectives-border: rgba(91, 141, 245, 0.3);
   --objective-text: #cbd5e1;
@@ -116,24 +183,9 @@
   --success-text: #4ade80;
   --correct-bg: rgba(34, 197, 94, 0.1);
   --wrong-bg: rgba(240, 86, 92, 0.1);
-  --table-th-bg: #334155;
-  --table-hover-bg: #2a3a52;
   --done-bg: #16281f;
-  --chart-card-bg: #1e293b;
-
   --amber: #fbbf24;
   --chart-teal: #2dd4bf;
   --chart-violet: #a78bfa;
-
-  --hero-grad-start: #0f2552;
-  --hero-grad-mid: #1e56c8;
-  --hero-grad-end: #0b8bc4;
-
   --side-dot-border: #475569;
-
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
-  --mask: rgba(0, 0, 0, 0.6);
 }
