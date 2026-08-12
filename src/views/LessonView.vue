@@ -37,6 +37,8 @@ function onQuizFinish(payload) {
   const { score, total, answers } = payload || {}
   store.recordQuizScore(props.id, score, total, answers)
   quizScore.value = { score, total, answers: answers || [] }
+  // 提交测验即视为学完本节课，标记完成（幂等，重新作答重复提交无副作用）
+  store.toggleLessonComplete(props.id, true)
 }
 </script>
 

@@ -83,8 +83,7 @@ function lessonPrefix(mod, li) {
           <div class="meta-progress" role="progressbar" :aria-valuenow="modulePercent(m)" aria-valuemin="0" aria-valuemax="100">
             <div
               class="meta-progress-fill"
-              :class="{ 'meta-progress-fill--active': expandedId === m.id }"
-              :style="{ width: (expandedId === m.id ? modulePercent(m) : 0) + '%' }"
+              :style="{ width: modulePercent(m) + '%' }"
             />
           </div>
         </div>
@@ -280,9 +279,6 @@ function lessonPrefix(mod, li) {
   background: var(--accent, var(--primary));
   border-radius: 999px;
   transition: width 0.4s ease;
-}
-.meta-progress-fill--active {
-  width: var(--fill, 0);
 }
 
 /* ============ 课程列表 ============ */
