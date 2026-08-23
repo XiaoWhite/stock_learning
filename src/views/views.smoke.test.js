@@ -4,12 +4,14 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import HomeView from './HomeView.vue'
+import CourseListView from './CourseListView.vue'
 import LessonView from './LessonView.vue'
 import GlossaryView from './GlossaryView.vue'
 import QuizReviewView from './QuizReviewView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
+  { path: '/courses', component: CourseListView },
   { path: '/lesson/:id', component: LessonView, props: true },
   { path: '/glossary', component: GlossaryView },
   { path: '/quiz-review', component: QuizReviewView }
@@ -42,6 +44,7 @@ describe('页面渲染冒烟测试', () => {
   it('章节页渲染正文、图表与小测验', async () => {
     const { el, app } = mountView(LessonView, { id: 'm4-l2' })
     expect(el.textContent).toContain('K线（蜡烛图）入门')
+    expect(el.textContent).toContain('学完本节，你将能')
     expect(el.textContent).toContain('开盘价')
     expect(el.textContent).toContain('小测验')
     expect(el.querySelectorAll('svg').length).toBeGreaterThan(0)
@@ -85,6 +88,19 @@ describe('页面渲染冒烟测试', () => {
     const { el, app } = mountView(GlossaryView)
     expect(el.textContent).toContain('术语词典')
     expect(el.textContent).toContain('市盈率')
+    app.unmount()
+  })
+
+  it('课程列表页渲染模块与「必读」徽标，默认展开第一模块', async () => {
+    const { el, app } = mountView(CourseListView)
+    expect(el.textContent).toContain('全部课程')
+    // 默认展开第一个模块，其内课程应可见
+    expect(el.textContent).toContain('什么是股票')
+    // 展开的模块显示百分比，其余模块不显示
+    expect(el.querySelectorAll('.module-section.expanded').length).toBe(1)
+    // 模块六（风险教育）带"必读"徽标
+    expect(el.querySelector('.required-badge')).toBeTruthy()
+    expect(el.textContent).toContain('风险教育')
     app.unmount()
   })
 

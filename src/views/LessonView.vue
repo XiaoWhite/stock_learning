@@ -73,6 +73,24 @@ function onQuizFinish(payload) {
 
     <!-- 课程正文 + 测验 -->
     <article class="lesson-body">
+      <!-- 本节学习目标 -->
+      <section v-if="lesson.objectives?.length" class="lesson-objectives">
+        <h2 class="objectives-title">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+          学完本节，你将能：
+        </h2>
+        <ul class="objectives-list">
+          <li v-for="(o, i) in lesson.objectives" :key="i">
+            <span class="objective-check" aria-hidden="true">✓</span>
+            <span>{{ o }}</span>
+          </li>
+        </ul>
+      </section>
+
       <LessonBlocks :blocks="lesson.blocks" />
 
       <!-- 本节小结 -->
@@ -191,6 +209,55 @@ function onQuizFinish(payload) {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* ============ 本节学习目标 ============ */
+.lesson-objectives {
+  position: relative;
+  background: var(--objectives-bg);
+  border: 1px solid var(--objectives-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  overflow: hidden;
+}
+.lesson-objectives::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--primary);
+}
+.objectives-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.objectives-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.objectives-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--objective-text);
+}
+.objective-check {
+  color: var(--primary);
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 /* ============ 本节小结 ============ */

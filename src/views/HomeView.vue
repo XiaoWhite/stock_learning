@@ -33,22 +33,56 @@ function allLessonIds() {
   return modules.flatMap((m) => m.lessons.map((l) => l.id))
 }
 
-// Hero 玻璃面板 K 线示意数据（虚构示例，配合首页副标题中的"互动测验"）
-// 红涨绿跌：up=true 收阳（红），up=false 收阴（绿）
+// Hero 玻璃面板 K 线示意数据（虚构示例）：有涨有跌、震荡上行，
+// 避免「只涨不跌」的错误示范；阴阳线由收盘/开盘价推导而非手工标注。
 const heroCandles = [
-  { o: 10.2, h: 10.5, l: 10.0, c: 10.4, up: true },
-  { o: 10.4, h: 10.7, l: 10.2, c: 10.6, up: true },
-  { o: 10.6, h: 10.9, l: 10.4, c: 10.5, up: false },
-  { o: 10.5, h: 10.8, l: 10.3, c: 10.7, up: true },
-  { o: 10.7, h: 11.0, l: 10.6, c: 10.9, up: true },
-  { o: 10.9, h: 11.2, l: 10.8, c: 11.1, up: true },
-  { o: 11.1, h: 11.4, l: 11.0, c: 11.2, up: true },
-  { o: 11.2, h: 11.5, l: 11.1, c: 11.4, up: true },
-  { o: 11.4, h: 11.7, l: 11.3, c: 11.5, up: true },
-  { o: 11.5, h: 11.8, l: 11.4, c: 11.6, up: true },
-  { o: 11.6, h: 11.9, l: 11.5, c: 11.8, up: true },
-  { o: 11.8, h: 12.1, l: 11.7, c: 11.95, up: true }
+  { o: 11.60, h: 11.80, l: 11.45, c: 11.50 },
+  { o: 11.50, h: 11.65, l: 11.20, c: 11.25 },
+  { o: 11.25, h: 11.55, l: 11.10, c: 11.45 },
+  { o: 11.45, h: 11.70, l: 11.30, c: 11.60 },
+  { o: 11.60, h: 11.75, l: 11.35, c: 11.40 },
+  { o: 11.40, h: 11.50, l: 11.05, c: 11.10 },
+  { o: 11.10, h: 11.35, l: 11.00, c: 11.30 },
+  { o: 11.30, h: 11.55, l: 11.20, c: 11.50 },
+  { o: 11.50, h: 11.85, l: 11.42, c: 11.75 },
+  { o: 11.75, h: 11.95, l: 11.60, c: 11.68 },
+  { o: 11.68, h: 11.90, l: 11.55, c: 11.82 },
+  { o: 11.82, h: 12.05, l: 11.70, c: 11.98 }
 ]
+
+const HERO_W = 520
+const HERO_H = 200
+
+// 由蜡烛数据推导渲染坐标与头部价格/涨跌幅，保证数字与图形永远一致
+const heroLayout = computed(() => {
+  const lows = heroCandles.map((c) => c.l)
+  const highs = heroCandles.map((c) => c.h)
+  const min = Math.min(...lows)
+  const max = Math.max(...highs)
+  const span = max - min || 1
+  const y = (v) => (HERO_H - 10) - ((v - min) / span) * 160
+  const slot = (HERO_W - 40) / heroCandles.length
+
+  const items = heroCandles.map((c, i) => ({
+    up: c.c >= c.o,
+    wickX: 20 + slot * i + slot / 2,
+    wickTop: y(c.h),
+    wickBottom: y(c.l),
+    bodyX: 20 + slot * i + (slot - 14) / 2,
+    bodyY: y(Math.max(c.o, c.c)),
+    bodyH: Math.max(Math.abs(y(c.o) - y(c.c)), 3)
+  }))
+
+  const last = heroCandles[heroCandles.length - 1]
+  const prev = heroCandles[heroCandles.length - 2]
+  const deltaPct = ((last.c - prev.c) / prev.c) * 100
+  return {
+    items,
+    price: last.c.toFixed(2),
+    delta: `${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(2)}%`,
+    deltaUp: deltaPct >= 0
+  }
+})
 </script>
 
 <template>
@@ -90,11 +124,11 @@ const heroCandles = [
           <div class="chart-head">
             <div class="chart-tag">
               <div class="tag-title">虚拟示例 · K线图</div>
-              <div class="tag-sub">过期演练 · A股市场</div>
+              <div class="tag-sub">虚构数据 · 非真实行情</div>
             </div>
             <div class="chart-price">
-              <div class="price">¥ 12.86</div>
-              <div class="delta">+2.34%</div>
+              <div class="price" :class="{ 'price--down': !heroLayout.deltaUp }">¥ {{ heroLayout.price }}</div>
+              <div class="delta" :class="{ 'delta--down': !heroLayout.deltaUp }">{{ heroLayout.delta }}</div>
             </div>
           </div>
           <div class="chart-body">
@@ -107,23 +141,23 @@ const heroCandles = [
                 <line x1="0" x2="520" y1="180" y2="180" />
               </g>
               <!-- 蜡烛 -->
-              <g v-for="(c, i) in heroCandles" :key="i">
+              <g v-for="(it, i) in heroLayout.items" :key="i">
                 <!-- 影线 -->
                 <line
-                  :x1="20 + i * 42 + 12"
-                  :x2="20 + i * 42 + 12"
-                  :y1="200 - ((c.h - 10) / 2.5) * 160 - 10"
-                  :y2="200 - ((c.l - 10) / 2.5) * 160 - 10"
-                  :stroke="c.up ? 'var(--red)' : 'var(--green)'"
+                  :x1="it.wickX"
+                  :x2="it.wickX"
+                  :y1="it.wickTop"
+                  :y2="it.wickBottom"
+                  :stroke="it.up ? 'var(--red)' : 'var(--green)'"
                   stroke-width="1.5"
                 />
                 <!-- 实体 -->
                 <rect
-                  :x="20 + i * 42 + 5"
-                  :y="200 - ((Math.max(c.o, c.c) - 10) / 2.5) * 160 - 10"
+                  :x="it.bodyX"
+                  :y="it.bodyY"
                   width="14"
-                  :height="Math.max(Math.abs(((c.o - c.c) / 2.5) * 160), 3)"
-                  :fill="c.up ? 'var(--red)' : 'var(--green)'"
+                  :height="it.bodyH"
+                  :fill="it.up ? 'var(--red)' : 'var(--green)'"
                   rx="1.5"
                 />
               </g>
@@ -371,12 +405,14 @@ const heroCandles = [
   color: var(--red);
   line-height: 1.1;
 }
+.price--down { color: var(--green); }
 .delta {
   font-size: 12px;
   font-weight: 700;
   color: var(--red);
   margin-top: 2px;
 }
+.delta--down { color: var(--green); }
 .chart-body {
   height: 200px;
   position: relative;

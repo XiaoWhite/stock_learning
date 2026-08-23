@@ -27,7 +27,7 @@ defineProps({
         </div>
       </div>
       <div v-else-if="b.type === 'tip'" class="block-tip">
-        <div class="block-icon">💡</div>
+        <div class="block-icon">⚠️</div>
         <div class="block-content">
           <div class="block-title">{{ b.title || '投资小贴士' }}</div>
           <p><RichText :text="b.text" /></p>
@@ -108,41 +108,18 @@ defineProps({
   flex-shrink: 0;
 }
 
-/* ============ 类比卡片（黄色） ============ */
-.block-analogy {
-  background: var(--analogy-bg);
-  border: 1px solid var(--analogy-border);
-  border-radius: var(--radius-lg);
-  padding: 16px 20px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  position: relative;
-  overflow: hidden;
-}
-.block-analogy::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: var(--yellow);
-}
-
-/* ============ 提示卡片（黄色） ============ */
+/* ============ 类比卡片（琥珀黄）与提示卡片（玫红） ============ */
+.block-analogy,
 .block-tip {
-  background: var(--analogy-bg);
-  border: 1px solid var(--analogy-border);
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   padding: 16px 20px;
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  position: relative;
-  overflow: hidden;
 }
+.block-analogy::before,
 .block-tip::before {
   content: '';
   position: absolute;
@@ -151,7 +128,20 @@ defineProps({
   bottom: 14px;
   width: 4px;
   border-radius: 0 4px 4px 0;
+}
+.block-analogy {
+  background: var(--analogy-bg);
+  border: 1px solid var(--analogy-border);
+}
+.block-analogy::before {
   background: var(--yellow);
+}
+.block-tip {
+  background: var(--tip-bg);
+  border: 1px solid var(--tip-border);
+}
+.block-tip::before {
+  background: var(--tip-title);
 }
 .block-icon {
   font-size: 18px;
@@ -164,9 +154,14 @@ defineProps({
 }
 .block-title {
   font-weight: 700;
-  color: var(--analogy-title);
   font-size: 14px;
   margin-bottom: 4px;
+}
+.block-analogy .block-title {
+  color: var(--analogy-title);
+}
+.block-tip .block-title {
+  color: var(--tip-title);
 }
 .block-analogy p,
 .block-tip p {

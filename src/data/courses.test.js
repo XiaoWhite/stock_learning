@@ -69,6 +69,22 @@ describe('课程内容完整性', () => {
     expect([...missing]).toEqual([])
   })
 
+  it('正文中的 **加粗** 标记必须成对闭合，且粗体内不嵌套术语', () => {
+    const bad = []
+    for (const l of allLessons) {
+      for (const text of collectTexts(l)) {
+        const count = (text.match(/\*\*/g) || []).length
+        if (count % 2 !== 0) bad.push(`${l.id} 星号未成对: ${text.slice(0, 30)}…`)
+        const re = /\*\*([^*]+)\*\*/g
+        let m
+        while ((m = re.exec(text)) !== null) {
+          if (m[1].includes('[[')) bad.push(`${l.id} 粗体嵌套术语: ${m[1]}`)
+        }
+      }
+    }
+    expect(bad).toEqual([])
+  })
+
   it('词典中每个词条的 related 关联词都存在', () => {
     for (const g of glossary) {
       for (const r of g.related || []) {

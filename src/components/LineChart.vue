@@ -35,7 +35,7 @@ const layout = computed(() => {
   const ticks = []
   for (let i = 0; i <= 4; i++) ticks.push({ y: y(max - (span * i) / 4), v: max - (span * i) / 4 })
 
-  return { lines, ticks, xLabels, x }
+  return { lines, ticks, xLabels, x, legendH: 20 + 18 * series.length }
 })
 </script>
 
@@ -53,7 +53,7 @@ const layout = computed(() => {
       <text :x="layout.x(i)" :y="height - 10" class="axis-label" text-anchor="middle">{{ lab }}</text>
     </g>
     <g v-if="layout.lines.length > 1">
-      <rect :x="W - PAD.right - 150" :y="8" width="146" height="20 + 18 * layout.lines.length" fill="var(--card)" opacity="0.85" rx="6" />
+      <rect :x="W - PAD.right - 150" :y="8" width="146" :height="layout.legendH" fill="var(--card)" opacity="0.85" rx="6" />
       <g v-for="(line, si) in layout.lines" :key="'lg' + si">
         <circle :cx="W - PAD.right - 138" :cy="20 + 18 * si" r="4" :fill="line.color" />
         <text :x="W - PAD.right - 126" :y="24 + 18 * si" class="legend-text">{{ line.name }}</text>

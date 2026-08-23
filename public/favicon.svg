@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#3B6EED"/>
+    </linearGradient>
+  </defs>
+  <!-- 品牌蓝圆角底 -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- 阴线（绿）：先跌 -->
+  <line x1="17" y1="27" x2="17" y2="49" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="12" y="33" width="10" height="11" rx="2" fill="#22C55E"/>
+  <!-- 阳线（红）×2：后涨 -->
+  <line x1="32" y1="21" x2="32" y2="45" stroke="#FF3B5C" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="27" y="26" width="10" height="13" rx="2" fill="#FF3B5C"/>
+  <line x1="47" y1="13" x2="47" y2="41" stroke="#FF3B5C" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="42" y="18" width="10" height="16" rx="2" fill="#FF3B5C"/>
+</svg>

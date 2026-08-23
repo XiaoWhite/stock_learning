@@ -36,7 +36,7 @@ function colorOf(category) {
     <!-- 页头：大标题 + 副标题 -->
     <header class="page-head">
       <h1>术语词典</h1>
-      <p>{{ totalCount }} 个常用股票术语 · 点击正文中的 [[术语]] 也可查看</p>
+      <p>{{ totalCount }} 个常用股票术语 · 阅读课程时点击正文中的高亮词也可查看</p>
     </header>
 
     <!-- 搜索框 -->
