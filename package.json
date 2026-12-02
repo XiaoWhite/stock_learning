@@ -15,8 +15,6 @@
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
-    "@vitejs/devtools": "^0.4.12",
-    "@vitejs/devtools-vite": "^0.4.12",
     "@vitejs/plugin-vue": "^6.0.8",
     "jsdom": "^26.1.0",
     "sass": "^1.102.0",

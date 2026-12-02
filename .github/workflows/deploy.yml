@@ -30,7 +30,7 @@ jobs:
           node-version: 24.18.1 # 与本地开发环境一致
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build
         run: npm run build
