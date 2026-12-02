@@ -13,6 +13,12 @@ const router = createRouter({
     { path: '/lesson/:id', name: 'lesson', component: LessonView, props: true },
     { path: '/glossary', name: 'glossary', component: GlossaryView },
     { path: '/quiz-review', name: 'quiz-review', component: QuizReviewView },
+    {
+      path: '/lottery',
+      name: 'lottery',
+      component: () => import('../views/LotteryView.vue'),
+      meta: { standalone: true }
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],
   scrollBehavior() {

@@ -1,8 +1,10 @@
 <script setup>
 import { ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { useProgressStore } from './stores/progress.js'
 import { useThemeStore } from './stores/theme.js'
 
+const route = useRoute()
 const store = useProgressStore()
 const theme = useThemeStore()
 const showDisclaimer = ref(!store.disclaimerAccepted)
@@ -14,7 +16,8 @@ function accept() {
 </script>
 
 <template>
-  <div class="app">
+  <RouterView v-if="route.meta.standalone" />
+  <div v-else-if="route.matched.length" class="app">
     <header class="site-header">
       <div class="container header-inner">
         <RouterLink to="/" class="logo">
