@@ -137,7 +137,7 @@ function formatBall(number) {
 }
 
 function formatTicket(ticket) {
-  return [ticket.red, ticket.blue].map(zone => zone.map(formatBall).join(' ') || '–').join(' + ')
+  return [ticket.red, ticket.blue].map(zone => zone.map(formatBall).join(', ') || '–').join(' + ')
 }
 
 function selectCopyText(textarea) {
